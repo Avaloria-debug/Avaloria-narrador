@@ -50,3 +50,11 @@ test('escribir sin ejecutar: frase + espacio; textos prov; sin estado → vacío
   assert.ok(TEXTOS_FILA.prov);
   assert.deepEqual(botonesDeTurno(null, { amp, contenido }), []);
 });
+
+test('combate: la fila muestra solo las opciones de la ronda como botones directos', async () => {
+  const { opcionesDeCombate, botonesDeTurno: b } = await import('./filaOpciones.js');
+  const estado = { ext: { sistema: { id: 'combate', sub: { opciones: [{ texto: 'Esquivás.', tipo: 'esquivar' }, { texto: 'Huís.', tipo: 'huir' }] } } } };
+  const o = b(estado, {});
+  assert.deepEqual(o.map((x) => [x.rotulo, x.frase, x.directo]), [['Esquivás.', '1', true], ['Huís.', '2', true]]);
+  assert.deepEqual(opcionesDeCombate({ ext: {} }), []);
+});

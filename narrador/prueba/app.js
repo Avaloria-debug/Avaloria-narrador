@@ -9,7 +9,7 @@ import { ExportacionArchivo } from '../registro/exportacionArchivo.js';
 import { crearAlmacenIndexedDB } from '../../persistencia/adaptadores/almacenIndexedDB.js';
 import { cargarAmpliadoPagina } from './ampliado.js';
 import { crearIaLocal } from '../iaLocal/motor.js';
-import { botonesDeTurno, filaOculta, guardarFilaOculta, textoParaInput, TEXTOS_FILA } from './filaOpciones.js';
+import { botonesDeTurno, enCombate, filaOculta, guardarFilaOculta, textoParaInput, TEXTOS_FILA } from './filaOpciones.js';
 import { esNoEntendida, guardarNoEntendida, leerNoEntendidas, exportarNoEntendidas } from './noEntendidas.js';
 import { infoDePagina, estadoDeBoton, textoDeAviso, textoDeProgreso, leerFlag, CLAVE_FLAG } from './iaLocalPagina.js';
 import { opcionesDeEscena, entradaDeBoton, llamadaDeRespuesta, armarPanel, fijarRelacion, CLAVE_LOCALSTORAGE_GROQ, BD_PRUEBA, CLAVE_PARTIDA } from './panel.js';
@@ -61,7 +61,7 @@ function pintarEscena() {
   pintarContador();
   pintarRelaciones();
   const hay = estado !== null;
-  for (const id of ['guardar', 'entrada', 'enviar']) $(id).disabled = !hay || ocupado;
+  for (const id of ['guardar', 'entrada', 'enviar']) $(id).disabled = !hay || ocupado || (id !== 'guardar' && enCombate(estado));
   if (!hay) return;
   const o = opcionesDeEscena(estado, contenido);
   $('resumen').textContent = `${o.escena?.nombre ?? SIN_DATO} · día ${estado.reloj.dia}, ${estado.reloj.hora} · bronce ${estado.jugador.bronce}, plata ${estado.jugador.plata}`;
@@ -302,12 +302,13 @@ function pintarFila() {
   const oculta = filaOculta(localStorage);
   ocultar.textContent = oculta ? TEXTOS_FILA.mostrar : TEXTOS_FILA.ocultar;
   fila.replaceChildren(); verbos.replaceChildren(); verbos.hidden = true;
-  fila.hidden = oculta || !estado || !ampliado;
+  fila.hidden = (oculta && !enCombate(estado)) || !estado || !ampliado;
   if (fila.hidden) return;
   const lapiz = botonFila(TEXTOS_FILA.escribir, () => { filaEscribir = !filaEscribir; lapiz.classList.toggle('activo', filaEscribir); });
   lapiz.classList.toggle('activo', filaEscribir);
   fila.append(lapiz);
   for (const o of botonesDeTurno(estado, { amp: ampliado, contenido })) {
+    if (o.directo) { fila.append(botonFila(o.rotulo, () => { if (!ocupado) turno({ tipo: 'texto', texto: o.frase }); })); continue; }
     fila.append(botonFila(o.rotulo, () => {
       verbos.replaceChildren(botonFila(TEXTOS_FILA.volver, () => { verbos.hidden = true; }));
       for (const v of o.verbos) {

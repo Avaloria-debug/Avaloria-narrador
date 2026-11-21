@@ -14,6 +14,7 @@ export const TEXTOS_FILA = Object.freeze({ prov: true, escribir: '✎', ocultar:
  */
 export function botonesDeTurno(estado, { amp, contenido }) {
   if (!estado) return [];
+  if (enCombate(estado)) return opcionesDeCombate(estado);
   const o = opcionesDeTurno(estado, { amp, contenido });
   const focos = o.filter((x) => x.tipo === 'foco');
   const npcs = o.filter((x) => x.tipo === 'npc');
@@ -30,3 +31,10 @@ export function guardarFilaOculta(storage, oculta) { try { storage?.setItem?.(CL
 
 /** Texto para el input al «escribir sin ejecutar»: la frase y un espacio, cursor al final. */
 export const textoParaInput = (frase) => `${frase} `;
+
+/** Fase 9 (Y3): durante el combate solo hay botones (las opciones de la ronda); el input libre se desactiva. */
+export const enCombate = (estado) => estado?.ext?.sistema?.id === 'combate';
+export function opcionesDeCombate(estado) {
+  if (!enCombate(estado)) return [];
+  return (estado.ext.sistema.sub.opciones ?? []).map((o, i) => ({ tipo: 'combate', id: String(i + 1), rotulo: o.texto, directo: true, frase: String(i + 1), verbos: [] }));
+}
