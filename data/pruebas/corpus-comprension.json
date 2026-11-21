@@ -6634,12 +6634,12 @@
    "cat": "combate"
   },
   {
-   "frase": "golpeo la puerta",
+   "frase": "le pego una patada a la puerta",
    "accion": "no_combate",
    "cat": "combate"
   },
   {
-   "frase": "empujo la puerta",
+   "frase": "empujo el carro",
    "accion": "no_combate",
    "cat": "combate"
   },
@@ -6654,7 +6654,7 @@
    "cat": "combate"
   },
   {
-   "frase": "toco la puerta",
+   "frase": "golpeo la mesa con el puño",
    "accion": "no_combate",
    "cat": "combate"
   },
