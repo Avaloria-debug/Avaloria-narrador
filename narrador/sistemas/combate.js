@@ -80,6 +80,8 @@ export function iniciarCombate(ctx) {
     escena: ctx.escena, testigos: !!ctx.testigos, ciudadDia: !!ctx.ciudadDia,
     entorno: ctx.entorno ?? [], comida: !!ctx.comida, objeto: ctx.objeto ?? null, salida: ctx.salida ?? null,
     fin: null, ultimo: 'abre',
+    // Carterista y afines (codicia 3, sin amenazar ni golpear): el robo ya ocurrió; si se escapa, se lleva la bolsa.
+    yaRobo: (rival.rasgos.codicia ?? 0) >= 3 && !Object.keys(rival.intenciones).some((k) => ['amenazar', 'golpe_rapido', 'golpe_fuerte'].includes(k)),
   };
   sub.intencion = elegirIntencion(sub, rngDe(sub, 'intencion'));
   sub.eventos = [{ clave: 'aparicion' }, { clave: 'intencion', intencion: sub.intencion }];
@@ -180,6 +182,7 @@ export function resolverRonda(sub0, indice) {
   quiebre(sub, ev);
   sub.ronda += 1;
   if (!sub.fin && sub.ronda >= cfg.rondas_max) { sub.fin = 'cansado'; ev.push({ clave: 'rival.huye' }); }
+  if (sub.yaRobo && (sub.fin === 'cansado' || sub.fin === 'huida_exitosa' || (sub.fin === 'victoria' && sub.estadoRival < 1 && ev.some((e) => e.clave === 'rival.huye')))) { sub.fin = 'robado'; ev.push({ clave: 'desenlaces.robado' }); }
   if (!sub.fin) {
     sub.intencion = elegirIntencion(sub, rngDe(sub, 'intencion'));
     ev.push({ clave: 'intencion', intencion: sub.intencion });

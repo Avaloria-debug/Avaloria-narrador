@@ -40,7 +40,7 @@ export const esUrbana = (contenido, id) => ESCENAS_URBANAS.includes(escenaDef(co
 const nombreEscena = (contenido, id) => escenaDef(contenido, id)?.nombre ?? 'algún lado';
 
 const ATAQUE_TEXTO = /(^| )(le pego|lo golpeo|la golpeo|golpeo a|le doy una pina|le tiro una pina|le pego una pina|ataco|lo ataco|la ataco|atacar a|lo empujo|la empujo|empujo a|lo pateo|la pateo|le pateo|lo apunalo|le clavo|saco el cuchillo|saco la daga|saco mi arma|saco el arma|desenfundo|me defiendo|me le tiro encima|lo agarro a pinas|le rompo la cara|lo cago a pinas)( |$)/;
-export const iniciaCombate = (texto) => ATAQUE_TEXTO.test(normalizar(texto));
+export const iniciaCombate = (texto) => { const n = normalizar(texto); return ATAQUE_TEXTO.test(n) && !/(^| )(palabras|acusacion|argumentos|discusion|en el juicio)( |$)/.test(n); };
 const BUSCA = /(^| )(provoco|lo provoco|insulto|lo insulto|la insulto|imbecil|idiota|me meto en (el|un) callejon|callejon|fisgoneo|husmeo|me meto donde no|busco pelea|busco problemas)( |$)/;
 export const buscaProblemas = (texto) => BUSCA.test(normalizar(texto));
 

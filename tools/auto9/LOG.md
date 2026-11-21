@@ -11,3 +11,4 @@
 - Y7: recuperar lo robado (pistas, información pagada, ladrón en su escena, hablar/pagar/amenazar/denunciar/pelear, caducidad)
 - Autorrevisión (Y6–Y7): compuertas y bots-juego sin errores.
 - Y8: práctica por combate real y ganchos de ley (hechos, buscado por escena, guardias atentos)
+- Y9: bots de combate (30 rivales × 3 políticas × 2000), tabla de equilibrio, +40 frases de combate al corpus

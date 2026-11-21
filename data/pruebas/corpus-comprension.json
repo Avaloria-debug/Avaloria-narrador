@@ -6477,6 +6477,206 @@
    "frase": "miro el pan",
    "accion": "no_entendido",
    "cat": "economia"
+  },
+  {
+   "frase": "le pego",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "le pego a Serel",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "lo golpeo",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "la golpeo",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "golpeo a Brenn",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "le doy una piña",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "le tiro una piña",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "ataco",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "lo ataco",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "la ataco",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "ataco al ladrón",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "lo empujo",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "la empujo",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "empujo a Ivor",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "lo pateo",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "la pateo",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "le pateo la rodilla",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "saco el cuchillo",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "saco la daga",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "saco mi arma",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "desenfundo",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "me defiendo",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "me defiendo del perro",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "me le tiro encima",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "le rompo la cara",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "le clavo el cuchillo",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "lo apuñalo",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "le pego una piña a Darío",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "quiero atacar a Naela",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "lo agarro a piñas",
+   "accion": "combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "le doy la mano",
+   "accion": "no_combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "golpeo la puerta",
+   "accion": "no_combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "empujo la puerta",
+   "accion": "no_combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "saco el pan",
+   "accion": "no_combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "le doy las gracias",
+   "accion": "no_combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "toco la puerta",
+   "accion": "no_combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "pateo una piedra",
+   "accion": "no_combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "me defiendo con palabras de la acusación",
+   "accion": "no_combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "abrazo a Serel",
+   "accion": "no_combate",
+   "cat": "combate"
+  },
+  {
+   "frase": "le doy un pan",
+   "accion": "no_combate",
+   "cat": "combate"
   }
  ]
 }
