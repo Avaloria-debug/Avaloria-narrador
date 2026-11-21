@@ -13,6 +13,7 @@ import { npcsPresentes } from '../turno.js';
 import { franjaDe } from '../seleccion.js';
 import { sinRepetir } from '../historial.js';
 import { FOCOS_ESCENAS } from '../focos.js';
+import { avanzar } from '../reloj.js';
 
 export const ESCENAS_URBANAS = Object.freeze(['ciudad', 'mercado', 'conocimiento']);
 // A APROBAR (prov): intenciones genéricas de un NPC que pelea (los NPC no tienen ficha de combate en t42) y avisos.
@@ -202,9 +203,116 @@ export function encuentroDelTurno({ amp, contenido, estado, ext, texto = '' }) {
   return { ext: { ...ext, sistema: e.ext.sistema }, texto: [disparo, narrarEventos(sub, amp, { contenido })].filter(Boolean).join(' ') };
 }
 
-// ---- Y5…Y8: desenlaces, salud, robos, práctica y ley (se completan en sus pasos) ----
-export function hechoDeLey() { return {}; }
-export function aplicarDesenlace({ estado, sub }) {
-  return { estado, texto: '', ext: { practica: (estado.ext?.practica ?? 0) + 1, ultimoCombate: { rival: sub.rivalId, fin: sub.fin } } };
+// ---- Y5: desenlaces, muerte y crónica ----
+// A APROBAR (prov): frases de la crónica y avisos de partida cerrada.
+export const TEXTOS_CRONICA = Object.freeze({
+  prov: true,
+  hechos: { ayudar: 'haber ayudado a {npc}', atacar: 'haber peleado con {npc}', mato: 'la muerte de {npc}', trabajo: 'trabajar para {npc}', deuda: 'una deuda sin pagar con {npc}', nada: 'andar sin rumbo por {lugar}' },
+  causa: { muerte: 'a manos de {rival}' },
+  cerrada: ['Tu crónica terminó. Escribí «nueva partida» para empezar otra.'],
+  nueva: ['Empieza otra crónica.'],
+});
+const totalB = (j) => (j?.bronce ?? 0) + (j?.plata ?? 0) * 100;
+const conTotalB = (j, t) => ({ ...j, bronce: Math.max(0, t) % 100, plata: Math.floor(Math.max(0, t) / 100) });
+const mayusTras = (t) => t.replace(/(^|[.!?]\s+)([a-záéíóúñ])/g, (m, a, b) => a + b.toUpperCase());
+
+/** Robo: el rival se lleva dinero (y con codicia 3, un objeto con precio). Crea el registro del ladrón (Y7). */
+export function robar(estado, sub, contenido, rng) {
+  const cod = sub.rival.rasgos.codicia ?? 1;
+  const frac = cod >= 3 ? 1 : cod === 2 ? 0.75 : 0.5;
+  const total = totalB(estado.jugador);
+  const monto = Math.floor(total * frac);
+  let inventario = estado.inventario ?? [];
+  const objetos = [];
+  if (cod >= 3) {
+    const i = inventario.findIndex((x) => (contenido.objetos ?? []).find((o) => o.id === x.objetoId)?.precio);
+    if (i >= 0) { objetos.push(inventario[i].objetoId); inventario = inventario.filter((_, j) => j !== i); }
+  }
+  const robo = { id: `robo_${estado.reloj.dia}_${sub.rivalId}_${Math.floor(rng() * 1e6)}`, rivalId: sub.rivalId, nombre: sub.rival.nombre, escenaBase: sub.escena, monto, objetos, dia: estado.reloj.dia, hora: estado.reloj.hora, estado: 'activo', pistas: 0 };
+  return { estado: { ...estado, jugador: conTotalB(estado.jugador, total - monto), inventario }, robo };
 }
+
+/** Crónica final (t42.cronica) con días, 2–3 hechos pesados, 1–2 NPC con mayor relación, lugar y causa. */
+export function cronicaFinal({ amp, contenido, estado, lugar, causa, rng }) {
+  const C = t42De(amp).cronica ?? {};
+  const nom = (id) => (contenido.npcs ?? []).find((n) => n.id === id)?.nombre.split(' ')[0] ?? id;
+  const H = TEXTOS_CRONICA.hechos;
+  const pesados = [];
+  for (const id of estado.ext?.npcsMuertos ?? []) pesados.push(H.mato.replace('{npc}', nom(id)));
+  for (const k of Object.keys(estado.ext?.hechosSistema ?? {})) {
+    const [tipo, npc] = k.split(':');
+    if (tipo === 'rumor_incumplido') pesados.push(H.deuda.replace('{npc}', nom(npc)));
+    if (tipo === 'trabajo') pesados.push(H.trabajo.replace('{npc}', nom(npc)));
+  }
+  for (const h of estado.ext?.hechos ?? []) if (h?.npc && ['ayudar', 'atacar', 'presionar'].includes(h.verbo)) pesados.push((h.verbo === 'ayudar' ? H.ayudar : H.atacar).replace('{npc}', nom(h.npc)));
+  const unicos = [...new Set(pesados)].slice(0, 3);
+  if (!unicos.length) unicos.push(H.nada.replace('{lugar}', lugar));
+  const top = Object.entries(estado.npcs ?? {}).filter(([id]) => !(estado.ext?.npcsMuertos ?? []).includes(id)).sort((a, b) => (b[1].relacion ?? 0) - (a[1].relacion ?? 0)).slice(0, (estado.npcs && Object.keys(estado.npcs).length > 1) ? 2 : 1);
+  const dias = estado.reloj.dia;
+  const lugarInicial = nombreEscena(contenido, contenido.reglas?.escenaInicial);
+  const l = (k, v) => linea(C[k] ?? [], v, rng);
+  const partes = [l('inicio', { lugar_inicial: lugarInicial }), l('dias', { dias }), ...unicos.slice(0, 2 + Math.floor(rng() * 2)).map((h) => l('hechos', { hecho: h })), ...top.slice(0, 1 + Math.floor(rng() * 2)).map(([id]) => l('npc', { npc: nom(id) })), l('final', { lugar, causa }), l('cierre', {})];
+  return mayusTras(partes.filter(Boolean).join(' '));
+}
+
+export function hechoDeLey() { return {}; }
+
+/** Aplica el desenlace del combate. Devuelve { estado, texto, ext (claves a fusionar en ext) }. */
+export function aplicarDesenlace({ amp, contenido, estado, sub }) {
+  const T = t42De(amp);
+  const rng = derivar(sub.semilla, 'desenlace');
+  const rivalTxt = sub.rival.propio ? sub.rival.nombre : conArticulo(sub.rival.nombre);
+  const L = (clave, v = {}) => { let x = T; for (const p of clave.split('.')) x = x?.[p]; return linea(Array.isArray(x) ? x : [], { rival: rivalTxt, ...v }, rng); };
+  let e = estado;
+  const ext = { practica: (estado.ext?.practica ?? 0) + 1, ultimoCombate: { rival: sub.rivalId, fin: sub.fin, dia: estado.reloj.dia } };
+  const textos = [];
+  const lugar = nombreEscena(contenido, estado.jugador.escenaId);
+  const robos = [...(estado.ext?.robos ?? [])];
+  let saludEstado = EJ[Math.min(sub.estadoJugador, 3)];
+
+  if (sub.fin === 'muerte') {
+    const causa = TEXTOS_CRONICA.causa.muerte.replace('{rival}', rivalTxt);
+    ext.muerto = { dia: estado.reloj.dia, escena: estado.jugador.escenaId, causa };
+    textos.push(cronicaFinal({ amp, contenido, estado, lugar, causa, rng }));
+    ext.salud = { estado: 'muerto', dia: estado.reloj.dia };
+    return { estado: e, texto: textos.join('\n\n'), ext };
+  }
+  if (sub.fin === 'robado' || (sub.fin === 'inconsciente' && (sub.rival.rasgos.codicia ?? 0) >= 2 && sub.rival.clase !== 'animal')) {
+    const r = robar(e, sub, contenido, rng);
+    e = r.estado;
+    if (r.robo.monto > 0 || r.robo.objetos.length) robos.push(r.robo);
+  }
+  if (sub.fin === 'negociado') {
+    const t = totalB(e.jugador); const pago = Math.ceil(t * 0.3);
+    e = { ...e, jugador: conTotalB(e.jugador, t - pago) };
+  }
+  if (sub.fin === 'inconsciente') {
+    const horas = 2 + Math.floor(rng() * 7);
+    const salidas = escenaDef(contenido, e.jugador.escenaId)?.salidas ?? [];
+    const destino = rng() < 0.5 || !salidas.length ? e.jugador.escenaId : salidas[Math.floor(rng() * salidas.length)];
+    e = { ...e, reloj: avanzar(e.reloj, horas), jugador: { ...e.jugador, escenaId: destino } };
+    textos.push(L('desenlaces.despertar', { lugar: nombreEscena(contenido, destino) }));
+    saludEstado = 'grave';
+  }
+  if (sub.fin === 'huida_exitosa') {
+    const salidas = escenaDef(contenido, e.jugador.escenaId)?.salidas ?? [];
+    if (salidas.length) e = { ...e, jugador: { ...e.jugador, escenaId: salidas[Math.floor(rng() * salidas.length)] } };
+  }
+  if (sub.fin === 'victoria') {
+    const lista = (T.desenlaces?.victoria ?? []).filter((t) => sub.rivalMuerto || !/no se mueve/.test(t));
+    textos.push(linea(lista, { rival: rivalTxt }, rng));
+    if (sub.rivalMuerto && sub.npcId) {
+      ext.npcsMuertos = [...new Set([...(estado.ext?.npcsMuertos ?? []), sub.npcId])];
+      ext.hechosSistema = { ...(estado.ext?.hechosSistema ?? {}), [`mato:${sub.npcId}`]: estado.reloj.dia };
+    }
+  }
+  if (['magullado', 'herido', 'grave'].includes(saludEstado) && sub.fin !== 'inconsciente') { if (saludEstado !== 'magullado') textos.push(L('desenlaces.herido')); }
+  if (saludEstado !== 'ileso') ext.salud = { ...(estado.ext?.salud ?? {}), estado: saludEstado, dia: e.reloj.dia };
+  if (robos.length !== (estado.ext?.robos ?? []).length) ext.robos = robos;
+  return { estado: e, texto: textos.filter(Boolean).join(' '), ext };
+}
+
+/** Partida cerrada por muerte: solo se acepta «nueva partida». */
+export const partidaCerrada = (estado) => !!estado?.ext?.muerto;
+export const pideNuevaPartida = (texto) => /^(nueva partida|empezar de nuevo|otra partida)$/.test(normalizar(texto ?? ''));
 export { EJ, CFG };

@@ -28,7 +28,9 @@ const porId = (lista, id) => (lista ?? []).find((x) => x.id === id);
 
 /** NPCs presentes en la escena del jugador, con su relación (forma que usa la comprensión). */
 export function npcsPresentes(estado, contenido) {
-  return npcsEnEscena(estado.jugador.escenaId, estado.reloj, contenido).map((n) => ({
+  // Fase 9: los NPC muertos no vuelven a aparecer (solo existe con ampliado).
+  const muertos = estado.ext?.npcsMuertos ?? [];
+  return npcsEnEscena(estado.jugador.escenaId, estado.reloj, contenido).filter((n) => !muertos.includes(n.id)).map((n) => ({
     id: n.id,
     nombre: n.nombre,
     alias: n.alias,

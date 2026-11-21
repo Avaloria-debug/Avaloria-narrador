@@ -4,3 +4,4 @@
 - Y3: generador de opciones (4–6, mezcla A/B–C/D, sin repetir; fila de combate solo botones)
 - Autorrevisión (Y2–Y3): compuertas verdes; combates terminan ≤ rondas_max; sin placeholders.
 - Y4: encuentros por escena/franja/marcas/busca problemas, rivales por hechos y combate contra NPC desde texto
+- Y5: desenlaces (robado, inconsciente, herido, negociado, huida), NPC muertos permanentes, muerte con crónica final y partida cerrada

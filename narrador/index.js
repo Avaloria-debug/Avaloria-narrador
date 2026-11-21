@@ -38,7 +38,7 @@ import { aplicarAmpliado } from './ampliado.js';
 import { turnoDeFoco } from './focos.js';
 import { turnoDeCharla } from './charla.js';
 import { turnoDeEconomia, tickEconomia } from './economia/index.js';
-import { turnoDeCombate, encuentroDelTurno } from './combate/index.js';
+import { turnoDeCombate, encuentroDelTurno, partidaCerrada, pideNuevaPartida, TEXTOS_CRONICA } from './combate/index.js';
 import { hechosCoherencia } from './coherencia.js';
 import { climaEn } from './ambiente.js';
 import { franjaDe } from './seleccion.js';
@@ -476,6 +476,13 @@ export async function narrar(estado, entrada, opciones = {}) {
       return error(ERRORES.ESTADO_INVALIDO, e instanceof Error ? e.message : '');
     }
     const ahora = fechaActual(opciones?.ahora);
+    // Fase 9: partida cerrada por muerte. Solo se acepta «nueva partida».
+    if (partidaCerrada(partida)) {
+      if (entrada?.tipo === 'texto' && pideNuevaPartida(entrada.texto)) {
+        return { texto: TEXTOS_CRONICA.nueva[0], estado: crearPartida({ semilla: `${partida.semilla}:nueva` }), tipo: TIPOS_SALIDA.NARRACION, registro: null, errores, nivel: { nivel: 'codigo', motivo: null } };
+      }
+      return { texto: TEXTOS_CRONICA.cerrada[0], estado: partida, tipo: TIPOS_SALIDA.NARRACION, registro: null, errores, nivel: { nivel: 'codigo', motivo: null } };
+    }
     const rng = crearRng(partida.semilla);
     const ventana = partida.ventanaAperturas;
 

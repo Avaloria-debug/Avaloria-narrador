@@ -136,7 +136,7 @@ export function aperturaIa(texto) {
 export function datosDeContexto(estado, contenido, { frase, ultimasAcciones = [], npcId = null, evitarAperturas = [] } = {}) {
   const escenaId = estado.jugador.escenaId;
   const escena = lista(contenido.escenas).find((e) => e.id === escenaId) ?? {};
-  const presentes = npcsEnEscena(escenaId, estado.reloj, contenido);
+  const presentes = npcsEnEscena(escenaId, estado.reloj, contenido).filter((n) => !(estado.ext?.npcsMuertos ?? []).includes(n.id));
   const activo = presentes.find((n) => n.id === npcId) ?? presentes[0] ?? null;
   const palabra = (n) => palabraDeDisposicion(disposicionEfectiva(n.id, estado.npcs[n.id], estado.eventosActivos, contenido));
   const nombreDeEscena = (id) => lista(contenido.escenas).find((e) => e.id === id)?.nombre;
