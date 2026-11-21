@@ -153,6 +153,12 @@
    "muestra": "El lacre está frío y un poco pegajoso."
   },
   {
+   "ruta": "combate.robo.rumor",
+   "variantes": 2,
+   "repeticiones": 1,
+   "muestra": "Naela escuchó que alguien anda gastando más de lo que tiene."
+  },
+  {
    "ruta": "focos.variantes.copista_pluma.escuchar",
    "variantes": 3,
    "repeticiones": 1,

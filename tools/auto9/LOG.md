@@ -12,3 +12,5 @@
 - Autorrevisión (Y6–Y7): compuertas y bots-juego sin errores.
 - Y8: práctica por combate real y ganchos de ley (hechos, buscado por escena, guardias atentos)
 - Y9: bots de combate (30 rivales × 3 políticas × 2000), tabla de equilibrio, +40 frases de combate al corpus
+- Y10: autorrevisión final; compuertas, bots (juego, economía, combate, humo) y barrido en verde; INFORME-AUTO9.md.
+- Y10: cierre: autorrevisión, compuertas e INFORME-AUTO9
