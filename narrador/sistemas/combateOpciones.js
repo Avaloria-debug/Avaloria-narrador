@@ -24,7 +24,7 @@ function nivelDe(intencion, tipo) {
 /** Valores para rellenar los textos de opciones. */
 export function valoresDe(sub) {
   return {
-    rival: conArticulo(sub.rival.nombre), arma: sub.armaJugador ? `${sub.armaJugador}` : null,
+    rival: sub.rival.propio ? sub.rival.nombre : conArticulo(sub.rival.nombre), arma: sub.armaJugador ? `${sub.armaJugador}` : null,
     arma_rival: ['puño', 'ninguna', 'dientes', 'garras', 'colmillos', 'cuernos', 'cascos', 'pico', 'veneno'].includes(sub.rival.arma) ? null : `su ${sub.rival.arma}`,
     foco: sub.entorno?.[0] ?? null, obstaculo: sub.entorno?.[1] ?? sub.entorno?.[0] ?? null,
     objeto: sub.objeto ?? null, salida: sub.salida ?? null,

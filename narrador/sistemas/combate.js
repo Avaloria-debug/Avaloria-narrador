@@ -72,7 +72,7 @@ export function iniciarCombate(ctx) {
   const rival = ctx.rival;
   const sub = {
     rivalId: ctx.rivalId, npcId: ctx.npcId ?? null,
-    rival: { nombre: rival.nombre, clase: rival.clase, rasgos: { ...rival.rasgos }, arma: rival.arma, intenciones: Object.fromEntries(Object.keys(rival.intenciones).map((k) => [k, true])) },
+    rival: { nombre: rival.nombre, propio: !!rival.propio, clase: rival.clase, rasgos: { ...rival.rasgos }, arma: rival.arma, intenciones: Object.fromEntries(Object.keys(rival.intenciones).map((k) => [k, true])) },
     numero: ctx.numero ?? 1, estadoJugador: Math.max(0, EJ.indexOf(ctx.estadoJugador ?? 'ileso')), estadoRival: 0,
     moral: (rival.rasgos.coraje ?? 1) + Math.max(0, (ctx.numero ?? 1) - 1), distancia: 'cerca', ronda: 0,
     intencion: null, opciones: [], historialOpciones: [], eventos: [],
@@ -190,14 +190,26 @@ export function resolverRonda(sub0, indice) {
   return sub;
 }
 
+// A APROBAR (prov): el jugador escribe algo que no es una opción.
+export const TEXTO_DUDA = Object.freeze(['Dudás un instante.', 'Te quedás un segundo sin saber qué hacer.', 'Vacilás.']);
+const PALABRAS_TIPO = Object.freeze({ huir: /(^| )(huyo|corro|escapo|me escapo|me voy)( |$)/, golpear: /(^| )(pego|golpeo|ataco|le doy)( |$)/, esquivar: /(^| )esquivo( |$)/, bloquear: /(^| )(bloqueo|me cubro)( |$)/, hablar: /(^| )(hablo|le digo|calmate|tranquilo)( |$)/, retroceder: /(^| )retrocedo( |$)/, gritar: /(^| )(grito|auxilio|ayuda)( |$)/, rendirse: /(^| )me rindo( |$)/, empujar: /(^| )empujo( |$)/ });
+/** Texto libre con una palabra clara de un tipo presente entre las opciones → esa opción. */
+export function opcionPorPalabra(sub, texto) {
+  const n = normalizar(texto ?? '');
+  for (const [tipo, re] of Object.entries(PALABRAS_TIPO)) if (re.test(n)) { const i = sub.opciones.findIndex((o) => o.tipo === tipo); if (i >= 0) return i; }
+  return -1;
+}
+
 export const combate = registrarSistema({
   id: 'combate',
   iniciar: (_e, ctx) => iniciarCombate(ctx),
   cerrable: () => false, // solo se sale por las opciones (huir, rendirse…)
   turno(sub, entrada) {
-    const i = opcionElegida(sub, entrada);
-    if (i < 0) return { texto: '', sub: { ...sub, eventos: [{ clave: 'elige' }], ultimo: 'elige' }, terminado: false };
-    const nuevo = resolverRonda(sub, i);
+    let i = opcionElegida(sub, entrada);
+    if (i < 0) i = opcionPorPalabra(sub, entrada?.texto);
+    // Texto que no es ninguna opción: el tiempo no se detiene; cuenta como quedarse quieto (nivel según la intención).
+    const base = i < 0 ? { ...sub, opciones: [...sub.opciones, { texto: TEXTO_DUDA[sub.ronda % TEXTO_DUDA.length], tipo: 'quedarse_quieto', datos: {} }] } : sub;
+    const nuevo = resolverRonda(base, i < 0 ? base.opciones.length - 1 : i);
     return { texto: '', sub: nuevo, terminado: !!nuevo.fin };
   },
   resultado: () => [], // los desenlaces los aplica narrador/combate/index.js

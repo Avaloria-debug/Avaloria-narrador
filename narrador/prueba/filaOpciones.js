@@ -36,5 +36,5 @@ export const textoParaInput = (frase) => `${frase} `;
 export const enCombate = (estado) => estado?.ext?.sistema?.id === 'combate';
 export function opcionesDeCombate(estado) {
   if (!enCombate(estado)) return [];
-  return (estado.ext.sistema.sub.opciones ?? []).map((o, i) => ({ tipo: 'combate', id: String(i + 1), rotulo: o.texto, directo: true, frase: String(i + 1), verbos: [] }));
+  return (estado.ext.sistema.sub.opciones ?? []).map((o, i) => ({ tipo: 'combate', id: String(i + 1), rotulo: o.texto, directo: true, frase: String(i + 1), verbos: [{ rotulo: o.texto, frase: String(i + 1) }] }));
 }

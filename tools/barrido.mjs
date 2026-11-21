@@ -49,7 +49,7 @@ export async function barrer({ turnos = 200, semilla = 1, amp = null, escenas = 
       for (const n of pres) for (const a of contenido.npcs.find((x) => x.id === n.id)?.alias?.slice(1, 2) ?? []) oido.add(normalizar(a));
       const botones = botonesDeTurno(e, { amp, contenido });
       // conocimiento: la fila no nombra focos ni NPC que el jugador no vio u oyó nombrar.
-      for (const b of botones) if (b.tipo !== 'salida' && !normalizar(b.rotulo).split(' ').some((w) => oido.has(w))) { H('conocimiento', { esc, t, donde: 'fila', nombre: b.rotulo, id: b.id }); cuenta('conocimiento'); }
+      for (const b of botones) if (b.tipo !== 'salida' && b.tipo !== 'combate' && !normalizar(b.rotulo).split(' ').some((w) => oido.has(w))) { H('conocimiento', { esc, t, donde: 'fila', nombre: b.rotulo, id: b.id }); cuenta('conocimiento'); }
       let texto;
       if (rng() < 0.4 && botones.length) { const b = botones[Math.floor(rng() * botones.length)]; texto = b.verbos[Math.floor(rng() * b.verbos.length)].frase; }
       else texto = FRASES[Math.floor(rng() * FRASES.length)].replace('{npc}', pres[0]?.nombre.split(' ')[0] ?? 'che');
