@@ -24,6 +24,7 @@ export const TEXTOS_ECONOMIA = Object.freeze({
   regateo_trueque_no: ['No tenés eso para cambiar.'],
   trabajo_nada: ['«Hoy no tengo nada para vos», dice {npc}.', '{npc} niega con la cabeza. «Hoy no hay trabajo.»'],
   trabajo_hecho: ['«Ya trabajaste hoy. Volvé mañana», dice {npc}.'],
+  trabajo_grave: ['{npc} te mira de arriba abajo. «Así no podés trabajar. Curate primero.»'],
   trabajo_acepta: ['«Bien. Empezamos», dice {npc}.'],
   trabajo_rechaza: ['«Como quieras», dice {npc}.'],
   trabajo_sigue: ['Seguís con el trabajo.', 'Volvés a lo tuyo.'],

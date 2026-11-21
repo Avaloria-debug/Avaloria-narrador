@@ -6,3 +6,5 @@
 - Y4: encuentros por escena/franja/marcas/busca problemas, rivales por hechos y combate contra NPC desde texto
 - Y5: desenlaces (robado, inconsciente, herido, negociado, huida), NPC muertos permanentes, muerte con crónica final y partida cerrada
 - Autorrevisión (Y4–Y5): compuertas, bots-juego y bots-economía sin errores.
+- fix: bots-juego reinicia tras muerte y no exige transición tras desenlace; armas de daño 0 no pasan de magullado.
+- Y6: heridas y curación narradas (tiempo, descanso, medicina, curandero; efectos en combate y trabajos; reacciones)

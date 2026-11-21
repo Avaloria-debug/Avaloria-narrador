@@ -140,3 +140,4 @@ R6 | sin espejo propio: solo origen oficial de Hugging Face | espejo en Pages
 - Favores: ayudar con éxito → el NPC te debe; fiado solo con relación ≥ 1; cobro saldado = 2 h; deuda de NPC vence a los 10 días; información: curiosidad ≥ 1 → favor, si no 25 % de descuento en la próxima compra.
 - Exhibir (punto de extensión fase 9): `ext.atencion_ladrones = { valor 0–5, dia }`, +1 al pagar o mostrar ≥ 1 de plata en mercado, plaza de cambistas, taberna o puente; −1 por día. El combate debe leerlo con `atencionDecaida` (narrador/economia/index.js).
 - Combate: texto libre que no es opción = quedarse quieto (el tiempo no se detiene); palabras claras («huyo», «grito») eligen esa opción; botones de combate fuera del control de conocimiento del barrido.
+- Salud: curandero = NPC genérico (sin ficha) en taberna o mercado, cura un nivel; medicina adelanta 2 días; descansar, 1; herido paga ×0,7 en trabajos y grave no trabaja; Naela y Oren reaccionan una vez por día (prov).

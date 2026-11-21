@@ -15,7 +15,7 @@ export const trabajo = registrarSistema({
   id: 'trabajo',
   iniciar(_e, ctx) {
     const rng = derivar(ctx.semillaBase ?? 0, `trabajo:${ctx.dia}:${ctx.npc}`);
-    return { trabajo: ctx.trabajo, npc: ctx.npc, escena: ctx.escena, dia: ctx.dia, semillaBase: ctx.semillaBase ?? 0, fase: 'oferta', paso: 0, pasos: 2 + Math.floor(rng() * 2), horas: 0, contratiempo: false, rumor: false, jornal: null, ultimo: 'oferta', abandono: false, aceptado: false };
+    return { trabajo: ctx.trabajo, npc: ctx.npc, escena: ctx.escena, dia: ctx.dia, semillaBase: ctx.semillaBase ?? 0, fase: 'oferta', paso: 0, pasos: 2 + Math.floor(rng() * 2), horas: 0, contratiempo: false, rumor: false, jornal: null, ultimo: 'oferta', abandono: false, aceptado: false, factorSalud: ctx.factorSalud ?? 1 };
   },
   cerrable: () => true,
   turno(sub, entrada, _rng, ctx) {
@@ -34,7 +34,7 @@ export const trabajo = registrarSistema({
     if (paso < sub.pasos) return { texto: '', sub: { ...nuevo, ultimo: 'durante' }, terminado: false };
     const [min, max] = PRECIOS.jornal[sub.trabajo] ?? [100, 100];
     const base = min + Math.floor(rng() * (max - min + 1));
-    const jornal = Math.max(0, Math.round(base * (nuevo.contratiempo ? FACTOR_CONTRATIEMPO : 1)));
+    const jornal = Math.max(0, Math.round(base * (nuevo.contratiempo ? FACTOR_CONTRATIEMPO : 1) * (sub.factorSalud ?? 1)));
     return { texto: '', sub: { ...nuevo, jornal, ultimo: 'fin', fase: 'fin' }, terminado: true };
   },
   resultado(sub) {

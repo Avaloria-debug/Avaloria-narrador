@@ -38,6 +38,7 @@ import { aplicarAmpliado } from './ampliado.js';
 import { turnoDeFoco } from './focos.js';
 import { turnoDeCharla } from './charla.js';
 import { turnoDeEconomia, tickEconomia } from './economia/index.js';
+import { turnoDeSalud, tickSalud, descansoAcelera } from './combate/salud.js';
 import { turnoDeCombate, encuentroDelTurno, partidaCerrada, pideNuevaPartida, TEXTOS_CRONICA } from './combate/index.js';
 import { hechosCoherencia } from './coherencia.js';
 import { climaEn } from './ambiente.js';
@@ -496,6 +497,7 @@ export async function narrar(estado, entrada, opciones = {}) {
         const ch = conHistorial(partida.ext?.lineas, () => turnoDeCharla({ amp: opciones.ampliado, contenido, partida, texto: entrada.texto }), coh(partida));
         if (ch?.turno) turno = ch.turno;
         if (!turno) turno = conHistorial(partida.ext?.lineas, () => turnoDeCombate({ amp: opciones.ampliado, contenido, partida, texto: entrada.texto }), coh(partida));
+        if (!turno) turno = conHistorial(partida.ext?.lineas, () => turnoDeSalud({ amp: opciones.ampliado, contenido, partida, texto: entrada.texto }), coh(partida));
         if (!turno) turno = conHistorial(partida.ext?.lineas, () => turnoDeEconomia({ amp: opciones.ampliado, contenido, partida, texto: entrada.texto }), coh(partida));
         if (!turno) turno = conHistorial(partida.ext?.lineas, () => turnoDeFoco({ amp: opciones.ampliado, contenido, partida, texto: ch?.reescrito ?? entrada.texto, dic }), coh(partida));
       } catch (e) {
@@ -638,6 +640,11 @@ export async function narrar(estado, entrada, opciones = {}) {
         ext = te.ext;
         if (te.sinDinero) texto = te.sinDinero;
         if (te.lineas.length) texto = `${texto}\n\n${te.lineas.join(' ')}`;
+        // Fase 9 (Y6): salud — cura por tiempo, descanso, menciones y reacciones.
+        if (turno.accion?.verbo === 'descansar' && ext?.salud) ext = descansoAcelera(ext);
+        const ts = conHistorial(ext?.lineas, () => tickSalud({ amp: opciones.ampliado, contenido, antes: partida, estado: turno.estado, ext, turno }));
+        ext = ts.ext;
+        if (ts.lineas.length) texto = `${texto}\n\n${ts.lineas.join(' ')}`;
         // Fase 9: encuentro al final de un turno fuera de combate.
         if (turno.foco?.verbo !== 'combate') {
           const en = conHistorial(ext?.lineas, () => encuentroDelTurno({ amp: opciones.ampliado, contenido, estado: turno.estado, ext, texto: entrada?.tipo === 'texto' ? entrada.texto : '' }));

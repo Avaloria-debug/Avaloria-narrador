@@ -260,7 +260,10 @@ export function turnoDeEconomia({ amp, contenido, partida, texto }) {
     if (!t) return turnoTexto(partida, presentes.length ? L('trabajo_nada', { npc: nombreNpc(contenido, presentes[0].id) }) : L('nadie'), eco);
     const hechos = partida.ext?.hechosSistema ?? {};
     if (hechos[`trabajo:${t.npc}`] === partida.reloj.dia) return turnoTexto(partida, L('trabajo_hecho', { npc: nombreNpc(contenido, t.npc) }), eco);
-    const ctx = { trabajo: t.id, npc: t.npc, escena: partida.jugador.escenaId, dia: partida.reloj.dia, semillaBase: partida.ext?.semillaBase ?? 0 };
+    // Fase 9 (Y6): herido → paga ×0,7; grave → no se acepta.
+    const salud = partida.ext?.salud?.estado;
+    if (salud === 'grave') return turnoTexto(partida, L('trabajo_grave', { npc: nombreNpc(contenido, t.npc) }), eco);
+    const ctx = { trabajo: t.id, npc: t.npc, escena: partida.jugador.escenaId, dia: partida.reloj.dia, semillaBase: partida.ext?.semillaBase ?? 0, factorSalud: salud === 'herido' ? 0.7 : 1 };
     return turnoConSistema({ amp, contenido, partida, texto, eco, L, abrir: { id: 'trabajo', ctx } });
   }
   const lec = leerEconomia(texto);
