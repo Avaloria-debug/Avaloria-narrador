@@ -3,16 +3,28 @@
  "ventana": 30,
  "listas": [
   {
-   "ruta": "(sin lista)",
-   "variantes": null,
-   "repeticiones": 18,
-   "muestra": "«Callate un momento y volvé a decirlo», dice Ysolde. Podrías hablar con Ysolde o"
+   "ruta": "combate.estados.jugador.grave",
+   "variantes": 2,
+   "repeticiones": 151,
+   "muestra": "La vista se te nubla. Las piernas no responden bien."
   },
   {
-   "ruta": "charla.elia_bibliotecaria",
+   "ruta": "combate.estados.jugador.herido",
+   "variantes": 2,
+   "repeticiones": 64,
+   "muestra": "Te cuesta respirar; algo no está bien."
+  },
+  {
+   "ruta": "(sin lista)",
+   "variantes": null,
+   "repeticiones": 19,
+   "muestra": "No entendí bien. ¿Podés decirlo de otra forma? Podrías hablar con Naela o ir a l"
+  },
+  {
+   "ruta": "charla.serel_panadero",
    "variantes": 15,
-   "repeticiones": 8,
-   "muestra": "«Después del mediodía vienen los estudiantes. Y el ruido», susurra Elia."
+   "repeticiones": 4,
+   "muestra": "«El pan caliente no espera», gruñe Serel, y te pone uno en la mano."
   },
   {
    "ruta": "focos.defs.lluvia_cae.ramas.mirar",
@@ -21,106 +33,16 @@
    "muestra": "La lluvia cae oblicua y suave. Las gotas dibujan círculos en los charcos."
   },
   {
-   "ruta": "charla.sarin_mensajera",
-   "variantes": 14,
-   "repeticiones": 3,
-   "muestra": "«Esta hora es la peor: calor y entregas», dice Sarin, sin parar."
-  },
-  {
-   "ruta": "charla.serel_panadero",
-   "variantes": 15,
-   "repeticiones": 3,
-   "muestra": "«El pan caliente no espera», gruñe Serel, y te pone uno en la mano."
-  },
-  {
    "ruta": "focos.variantes.libro_abierto.mirar",
    "variantes": 3,
-   "repeticiones": 3,
-   "muestra": "Hay una flor seca aplastada entre dos páginas."
+   "repeticiones": 4,
+   "muestra": "Las hojas tienen manchas de dedos en las esquinas."
   },
   {
-   "ruta": "focos.clases.lugar.tocar",
-   "variantes": 2,
-   "repeticiones": 3,
-   "muestra": "Tocás la pared. Fría y áspera."
-  },
-  {
-   "ruta": "focos.defs.silencio_pesado.ramas.escuchar",
-   "variantes": 2,
-   "repeticiones": 3,
-   "muestra": "El silencio tiene capas. Debajo se oye una respiración, un roce, un crujido leja"
-  },
-  {
-   "ruta": "charla.naela_tabernera",
-   "variantes": 15,
-   "repeticiones": 3,
-   "muestra": "«A esta hora llegan los primeros sedientos. Los honestos», dice Naela."
-  },
-  {
-   "ruta": "charla.brenn_arriero",
-   "variantes": 15,
-   "repeticiones": 3,
-   "muestra": "«Barro hasta las rodillas. Y las mulas sufren más que yo», dice Brenn."
-  },
-  {
-   "ruta": "focos.defs.moneda_suelo.ramas.mirar",
+   "ruta": "focos.defs.libro_abierto.ramas.mirar",
    "variantes": 1,
    "repeticiones": 3,
-   "muestra": "Una moneda reluce en el suelo. De cobre, gastada."
-  },
-  {
-   "ruta": "focos.defs.campana_lejana.ramas.mirar",
-   "variantes": 1,
-   "repeticiones": 2,
-   "muestra": "Una campana suena a lo lejos, tres veces, y calla."
-  },
-  {
-   "ruta": "focos.defs.puerta_cerrada.ramas.escuchar",
-   "variantes": 1,
-   "repeticiones": 2,
-   "muestra": "Apoyás la oreja en la madera. Pasos del otro lado, que se alejan."
-  },
-  {
-   "ruta": "plantillas.reformulacion.falta_npc",
-   "variantes": 8,
-   "repeticiones": 2,
-   "muestra": "¿Con quién querés hablar?"
-  },
-  {
-   "ruta": "charla.ysolde_pescadora",
-   "variantes": 14,
-   "repeticiones": 2,
-   "muestra": "«Un día claro es mal día de pesca. El pez te ve», dice Ysolde."
-  },
-  {
-   "ruta": "focos.defs.puerta_cerrada.ramas.seguir",
-   "variantes": 2,
-   "repeticiones": 2,
-   "muestra": "Te acercás a la puerta. Golpeás dos veces. Nadie contesta, pero algo se mueve ad"
-  },
-  {
-   "ruta": "focos.clases.fenomeno.seguir",
-   "variantes": 2,
-   "repeticiones": 2,
-   "muestra": "Caminás hacia allá. Cuando llegás, solo quedan restos."
-  },
-  {
-   "ruta": "focos.defs.cambistas_mesa.ramas.mirar",
-   "variantes": 1,
-   "repeticiones": 2,
-   "muestra": "Los cambistas cuentan en silencio, con los labios moviéndose."
-  },
-  {
-   "ruta": "focos.variantes.cambistas_mesa.mirar",
-   "variantes": 4,
-   "repeticiones": 2,
-   "muestra": "Uno de los cambistas pesa una moneda dos veces y la aparta."
-  },
-  {
-   "ruta": "focos.clases.sonido.escuchar",
-   "variantes": 2,
-   "repeticiones": 2,
-   "muestra": "Escuchás hasta que se apaga."
+   "muestra": "Un libro abierto boca abajo, con el lomo doblado. A quien lo leyó no le importab"
   },
   {
    "ruta": "focos.clases.sonido.mirar",
@@ -129,10 +51,58 @@
    "muestra": "Buscás con la vista. Solo ves lo de siempre."
   },
   {
-   "ruta": "focos.defs.sello_lacre.ramas.mirar",
+   "ruta": "focos.defs.moneda_suelo.ramas.mirar",
    "variantes": 1,
-   "repeticiones": 1,
-   "muestra": "Un sello de lacre con una burbuja arriba. Es señal de auténtico, dicen."
+   "repeticiones": 2,
+   "muestra": "Una moneda reluce en el suelo. De cobre, gastada."
+  },
+  {
+   "ruta": "focos.variantes.cambistas_mesa.mirar",
+   "variantes": 4,
+   "repeticiones": 2,
+   "muestra": "Uno de los cambistas pesa una moneda dos veces y la aparta."
+  },
+  {
+   "ruta": "focos.clases.fenomeno.seguir",
+   "variantes": 2,
+   "repeticiones": 2,
+   "muestra": "Caminás hacia allá. Cuando llegás, solo quedan restos."
+  },
+  {
+   "ruta": "charla.hollis_pastor",
+   "variantes": 14,
+   "repeticiones": 2,
+   "muestra": "«A esta hora, sombra y silencio. Lo mejor del día», dice Hollis."
+  },
+  {
+   "ruta": "focos.defs.carreta_camino.ramas.escuchar",
+   "variantes": 1,
+   "repeticiones": 2,
+   "muestra": "El chirrido del eje marca el paso de las mulas."
+  },
+  {
+   "ruta": "charla.maren_archivista",
+   "variantes": 16,
+   "repeticiones": 2,
+   "muestra": "«La mañana es mejor para copiar. La luz no engaña», comenta Maren sin mirarte."
+  },
+  {
+   "ruta": "eventos.evento_lectura_publica",
+   "variantes": 4,
+   "repeticiones": 2,
+   "muestra": "El lector se equivoca en un nombre y alguien lo corrige desde el fondo, con cari"
+  },
+  {
+   "ruta": "charla.brenn_arriero",
+   "variantes": 15,
+   "repeticiones": 2,
+   "muestra": "«Barro hasta las rodillas. Y las mulas sufren más que yo», dice Brenn."
+  },
+  {
+   "ruta": "focos.defs.papel_suelto.ramas.mirar",
+   "variantes": 1,
+   "repeticiones": 2,
+   "muestra": "Una hoja suelta, arrugada, con un mapa dibujado a medias."
   },
   {
    "ruta": "focos.variantes.sello_lacre.mirar",
@@ -141,16 +111,40 @@
    "muestra": "El relieve muestra una letra que no reconocés."
   },
   {
-   "ruta": "focos.defs.puerta_cerrada.ramas.mirar",
-   "variantes": 1,
+   "ruta": "plantillas.reformulacion.falta_npc",
+   "variantes": 8,
    "repeticiones": 1,
-   "muestra": "Una puerta de madera hinchada, con marcas de manos a la altura del pomo."
+   "muestra": "¿Con quién querés hablar?"
   },
   {
-   "ruta": "focos.clases.fenomeno.mirar",
-   "variantes": 6,
+   "ruta": "focos.clases.sonido.escuchar",
+   "variantes": 2,
    "repeticiones": 1,
-   "muestra": "Tiene algo hipnótico; te cuesta apartar la vista."
+   "muestra": "Te quedás quieto y escuchás. Se repite, más débil."
+  },
+  {
+   "ruta": "focos.defs.guardia_ronda.ramas.seguir",
+   "variantes": 2,
+   "repeticiones": 1,
+   "muestra": "Seguís al guardia en su ronda. Se detiene en cada esquina y mira la misma ventan"
+  },
+  {
+   "ruta": "eventos.evento_vecinos_conversando",
+   "variantes": 4,
+   "repeticiones": 1,
+   "muestra": "Dos vecinos conversan y no terminan nunca."
+  },
+  {
+   "ruta": "focos.defs.cambistas_mesa.ramas.mirar",
+   "variantes": 1,
+   "repeticiones": 1,
+   "muestra": "Los cambistas cuentan en silencio, con los labios moviéndose."
+  },
+  {
+   "ruta": "focos.no_visto",
+   "variantes": 5,
+   "repeticiones": 1,
+   "muestra": "No recordás haber visto eso."
   },
   {
    "ruta": "focos.variantes.sello_lacre.tocar",
@@ -159,34 +153,16 @@
    "muestra": "El lacre está frío y un poco pegajoso."
   },
   {
-   "ruta": "focos.defs.viajero_camino.ramas.mirar",
-   "variantes": 1,
+   "ruta": "focos.variantes.copista_pluma.escuchar",
+   "variantes": 3,
    "repeticiones": 1,
-   "muestra": "Un viajero con el polvo del camino hasta las rodillas."
+   "muestra": "Murmura las palabras a medida que las copia."
   },
   {
-   "ruta": "focos.defs.ventana_abierta.ramas.tocar",
+   "ruta": "focos.defs.copista_pluma.ramas.escuchar",
    "variantes": 1,
    "repeticiones": 1,
-   "muestra": "Apoyás la mano en el marco. La pintura está descascarada."
-  },
-  {
-   "ruta": "eventos.evento_ventana_sin_vigilar",
-   "variantes": 4,
-   "repeticiones": 1,
-   "muestra": "Notás un postigo mal cerrado en un lugar que debería estar vigilado."
-  },
-  {
-   "ruta": "focos.defs.mulas_carga.ramas.mirar",
-   "variantes": 1,
-   "repeticiones": 1,
-   "muestra": "Las mulas avanzan atadas en fila, con el mismo paso exacto."
-  },
-  {
-   "ruta": "focos.defs.perro_granja.ramas.mirar",
-   "variantes": 1,
-   "repeticiones": 1,
-   "muestra": "Ladra sin convicción desde la cerca. Es un ladrido de oficio."
+   "muestra": "Se oye solo el raspar de la pluma y un suspiro cada tanto."
   },
   {
    "ruta": "focos.clases.persona.escuchar",
@@ -195,16 +171,40 @@
    "muestra": "Habla de precios, o de alguien; no llegás a saberlo."
   },
   {
-   "ruta": "eventos.evento_lluvia_suave",
-   "variantes": 4,
-   "repeticiones": 1,
-   "muestra": "Una lluvia fina lo moja todo sin hacer ruido."
-  },
-  {
-   "ruta": "focos.defs.guardia_ronda.ramas.mirar",
+   "ruta": "focos.defs.fila_gente.ramas.mirar",
    "variantes": 1,
    "repeticiones": 1,
-   "muestra": "El guardia vigila sin vigilar: los ojos van, la cabeza no."
+   "muestra": "Una fila corta, paciente, que se parece a todas las filas."
+  },
+  {
+   "ruta": "charla.ysolde_pescadora",
+   "variantes": 14,
+   "repeticiones": 1,
+   "muestra": "«Los peces suben cuando sube el sol. Después se esconden», dice Ysolde."
+  },
+  {
+   "ruta": "focos.defs.polvo_aire.ramas.mirar",
+   "variantes": 1,
+   "repeticiones": 1,
+   "muestra": "El polvo flota en la luz como una nevada lenta."
+  },
+  {
+   "ruta": "charla.ivor_cambista",
+   "variantes": 15,
+   "repeticiones": 1,
+   "muestra": "«La mañana es para los cambios grandes. La tarde, para los pequeños», dice Ivor."
+  },
+  {
+   "ruta": "focos.defs.mulas_carga.ramas.mirar",
+   "variantes": 1,
+   "repeticiones": 1,
+   "muestra": "Las mulas avanzan atadas en fila, con el mismo paso exacto."
+  },
+  {
+   "ruta": "focos.defs.sombras_largas.ramas.mirar",
+   "variantes": 1,
+   "repeticiones": 1,
+   "muestra": "Las sombras se estiran sobre el suelo, más largas que sus dueños."
   },
   {
    "ruta": "charla.dario_guardia",
@@ -213,34 +213,22 @@
    "muestra": "«Con lluvia, el puente resbala. Y los papeles se mojan», dice Darío."
   },
   {
-   "ruta": "eventos.evento_lectura_publica",
-   "variantes": 4,
-   "repeticiones": 1,
-   "muestra": "El lector se equivoca en un nombre y alguien lo corrige desde el fondo, con cari"
-  },
-  {
-   "ruta": "plantillas.intencion_explorar.fallo",
-   "variantes": 34,
-   "repeticiones": 1,
-   "muestra": "Vas de un lado a otro sin hallar nada."
-  },
-  {
-   "ruta": "eventos.evento_disputa_aduana",
-   "variantes": 4,
-   "repeticiones": 1,
-   "muestra": "Se arma una discusión en la barrera. La fila se detiene."
-  },
-  {
-   "ruta": "focos.defs.carreta_camino.ramas.escuchar",
+   "ruta": "focos.defs.guardia_ronda.ramas.mirar",
    "variantes": 1,
    "repeticiones": 1,
-   "muestra": "El chirrido del eje marca el paso de las mulas."
+   "muestra": "El guardia vigila sin vigilar: los ojos van, la cabeza no."
   },
   {
-   "ruta": "focos.defs.polvo_aire.ramas.mirar",
+   "ruta": "focos.defs.ovejas_lejos.ramas.mirar",
    "variantes": 1,
    "repeticiones": 1,
-   "muestra": "El polvo flota en la luz como una nevada lenta."
+   "muestra": "Unas ovejas pastan a lo lejos, quietas como piedras blancas."
+  },
+  {
+   "ruta": "eventos.evento_pastores_ovejas",
+   "variantes": 4,
+   "repeticiones": 1,
+   "muestra": "Los pastores pasan con cientos de ovejas. El polvo lo tapa todo."
   }
  ]
 }

@@ -266,7 +266,15 @@ export function cronicaFinal({ amp, contenido, estado, lugar, causa, rng }) {
   return mayusTras(partes.filter(Boolean).join(' '));
 }
 
-export function hechoDeLey() { return {}; }
+// ---- Y8: ganchos de ley (el sistema completo es de la fase 10) ----
+/** Hecho de ley: «atacó/mató en {escena}» con testigos → marca `buscado` por escena (+1 atacar, +2 matar). Devuelve { ley }. */
+export function hechoDeLey(estado, contenido, { verbo, npcId = null, testigos = false, escena = null }) {
+  const esc = escena ?? estado.jugador.escenaId;
+  const ley = structuredClone(estado.ext?.ley ?? {});
+  ley.hechos = [...(ley.hechos ?? []), { verbo, npc: npcId, escena: esc, dia: estado.reloj.dia, testigos: !!testigos }].slice(-30);
+  if (testigos && esUrbana(contenido, esc)) ley.buscado = { ...(ley.buscado ?? {}), [esc]: Math.min(5, (ley.buscado?.[esc] ?? 0) + (verbo === 'mató' ? 2 : 1)) };
+  return { ley };
+}
 
 /** Aplica el desenlace del combate. Devuelve { estado, texto, ext (claves a fusionar en ext) }. */
 export function aplicarDesenlace({ amp, contenido, estado, sub }) {
@@ -315,6 +323,7 @@ export function aplicarDesenlace({ amp, contenido, estado, sub }) {
     if (sub.rivalMuerto && sub.npcId) {
       ext.npcsMuertos = [...new Set([...(estado.ext?.npcsMuertos ?? []), sub.npcId])];
       ext.hechosSistema = { ...(estado.ext?.hechosSistema ?? {}), [`mato:${sub.npcId}`]: estado.reloj.dia };
+      Object.assign(ext, hechoDeLey(estado, contenido, { verbo: 'mató', npcId: sub.npcId, testigos: sub.testigos, escena: sub.escena }));
     }
   }
   if (['magullado', 'herido', 'grave'].includes(saludEstado) && sub.fin !== 'inconsciente') { if (saludEstado !== 'magullado') textos.push(L('desenlaces.herido')); }
