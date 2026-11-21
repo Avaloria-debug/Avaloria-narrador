@@ -29,6 +29,8 @@ export const CLAVES_CONDICION = Object.freeze({
   objetivoPaso: null,
   apodo: null,
 });
+// Fase 9: placeholders propios de t42 (combate).
+export const PLACEHOLDERS_COMBATE = Object.freeze(['rival', 'arma', 'arma_rival', 'objeto', 'foco', 'salida', 'obstaculo', 'lugar', 'lugar_inicial', 'dias', 'hecho', 'causa', 'npc']);
 export const PLACEHOLDERS_AMPLIADO = Object.freeze(['npc', 'objeto', 'lugar', 'conocimiento', 'nombres', 'eco', 'apodo', 'foco']);
 // Únicos que no se cargan hasta que el autor los apruebe (posible choque con la regla "sin magia").
 export const UNICOS_BLOQUEADOS = Object.freeze(['u_niebla_voces']);
@@ -209,7 +211,7 @@ export function validarAmpliado(archivos, v3) {
     const lista = [...textos(Object.fromEntries(Object.entries(d).filter(([k]) => k !== 'simbolos'))), ...Object.values(d.simbolos ?? {}).flat()];
     for (const t of lista) {
       if (typeof t !== 'string') continue;
-      for (const m of t.matchAll(/\{(\w+)\}/g)) if (!PLACEHOLDERS_AMPLIADO.includes(m[1])) err.push(`${f}: placeholder {${m[1]}} no previsto`);
+      for (const m of t.matchAll(/\{(\w+)\}/g)) if (!(f.startsWith('t42') ? PLACEHOLDERS_COMBATE : PLACEHOLDERS_AMPLIADO).includes(m[1])) err.push(`${f}: placeholder {${m[1]}} no previsto`);
       for (const m of t.matchAll(/#([\w.]+)#/g)) if (!simboloResoluble(m[1], simbolos)) err.push(`${f}: símbolo #${m[1]}# sin definir`);
     }
     for (const k of Object.keys(d.ambiente ?? {})) if (!escenas.has(k)) err.push(`${f}: escena inexistente ${k}`);
