@@ -8,3 +8,4 @@
 - Autorrevisión (Y4–Y5): compuertas, bots-juego y bots-economía sin errores.
 - fix: bots-juego reinicia tras muerte y no exige transición tras desenlace; armas de daño 0 no pasan de magullado.
 - Y6: heridas y curación narradas (tiempo, descanso, medicina, curandero; efectos en combate y trabajos; reacciones)
+- Y7: recuperar lo robado (pistas, información pagada, ladrón en su escena, hablar/pagar/amenazar/denunciar/pelear, caducidad)

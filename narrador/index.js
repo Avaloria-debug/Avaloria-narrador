@@ -38,6 +38,7 @@ import { aplicarAmpliado } from './ampliado.js';
 import { turnoDeFoco } from './focos.js';
 import { turnoDeCharla } from './charla.js';
 import { turnoDeEconomia, tickEconomia } from './economia/index.js';
+import { tickRobos } from './combate/robos.js';
 import { turnoDeSalud, tickSalud, descansoAcelera } from './combate/salud.js';
 import { turnoDeCombate, encuentroDelTurno, partidaCerrada, pideNuevaPartida, TEXTOS_CRONICA } from './combate/index.js';
 import { hechosCoherencia } from './coherencia.js';
@@ -645,6 +646,10 @@ export async function narrar(estado, entrada, opciones = {}) {
         const ts = conHistorial(ext?.lineas, () => tickSalud({ amp: opciones.ampliado, contenido, antes: partida, estado: turno.estado, ext, turno }));
         ext = ts.ext;
         if (ts.lineas.length) texto = `${texto}\n\n${ts.lineas.join(' ')}`;
+        // Fase 9 (Y7): robos — pistas, caducidad y aparición del ladrón.
+        const tr = conHistorial(ext?.lineas, () => tickRobos({ amp: opciones.ampliado, contenido, estado: turno.estado, ext }));
+        ext = tr.ext;
+        if (tr.lineas.length) texto = `${texto}\n\n${tr.lineas.join(' ')}`;
         // Fase 9: encuentro al final de un turno fuera de combate.
         if (turno.foco?.verbo !== 'combate') {
           const en = conHistorial(ext?.lineas, () => encuentroDelTurno({ amp: opciones.ampliado, contenido, estado: turno.estado, ext, texto: entrada?.tipo === 'texto' ? entrada.texto : '' }));

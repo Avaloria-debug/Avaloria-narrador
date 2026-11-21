@@ -14,6 +14,7 @@ import { franjaDe } from '../seleccion.js';
 import { sinRepetir } from '../historial.js';
 import { FOCOS_ESCENAS } from '../focos.js';
 import { avanzar } from '../reloj.js';
+import { turnoDeRobo, recuperable, TEXTOS_ROBO } from './robos.js';
 
 export const ESCENAS_URBANAS = Object.freeze(['ciudad', 'mercado', 'conocimiento']);
 // A APROBAR (prov): intenciones genéricas de un NPC que pelea (los NPC no tienen ficha de combate en t42) y avisos.
@@ -163,7 +164,17 @@ export function turnoDeCombate({ amp, contenido, partida, texto }) {
     const fin = aplicarDesenlace({ amp, contenido, estado: { ...r.estado, ext: partida.ext }, sub: r.sub });
     return turnoTexto(fin.estado, [narr, fin.texto].filter(Boolean).join(' '), { sistema: null, ...fin.ext });
   }
-  if (s || !iniciaCombate(texto)) return null;
+  if (s) return null;
+  // Y7: frente al ladrón (o pidiendo pistas).
+  const rb = turnoDeRobo({ amp, contenido, partida, texto });
+  if (rb?.pelear) {
+    const rng = derivar(partida.ext?.semillaBase ?? 0, `combate:robo:${rb.pelear.id}`);
+    const { estado, sub } = abrirCombate({ amp, contenido, estado: partida, rivalId: rb.pelear.rivalId, rng });
+    const sistema = { ...estado.ext.sistema, sub: { ...sub, roboId: rb.pelear.id } };
+    return turnoTexto({ ...estado, ext: partida.ext }, narrarEventos({ ...sub, eventos: sub.eventos.filter((e) => e.clave !== 'aparicion') }, amp, { contenido }), { sistema, roboEncontrado: null });
+  }
+  if (rb) return turnoTexto(rb.estado, rb.texto, rb.ext);
+  if (!iniciaCombate(texto)) return null;
   const n = normalizar(texto);
   const presentes = npcsPresentes(partida, contenido).filter((p) => !(partida.ext?.npcsMuertos ?? []).includes(p.id));
   const objetivo = presentes.find((p) => n.includes(normalizar(p.nombre.split(' ')[0])) || (p.alias ?? []).some((a) => new RegExp(`(^| )${normalizar(a)}( |$)`).test(n))) ?? (/(^| )(lo|la|le) /.test(n) || /me defiendo|saco/.test(n) ? presentes[0] : null);
@@ -308,7 +319,17 @@ export function aplicarDesenlace({ amp, contenido, estado, sub }) {
   }
   if (['magullado', 'herido', 'grave'].includes(saludEstado) && sub.fin !== 'inconsciente') { if (saludEstado !== 'magullado') textos.push(L('desenlaces.herido')); }
   if (saludEstado !== 'ileso') ext.salud = { ...(estado.ext?.salud ?? {}), estado: saludEstado, dia: e.reloj.dia };
-  if (robos.length !== (estado.ext?.robos ?? []).length) ext.robos = robos;
+  // Y7: ganarle al ladrón devuelve lo que queda del botín.
+  if (sub.roboId && sub.fin === 'victoria') {
+    const r = robos.find((x) => x.id === sub.roboId && x.estado === 'activo');
+    if (r) {
+      const queda = recuperable(r, e.reloj.dia);
+      e = { ...e, jugador: conTotalB(e.jugador, totalB(e.jugador) + queda), inventario: [...(e.inventario ?? []), ...(r.objetos ?? []).map((o) => ({ objetoId: o, usosRestantes: 1 }))] };
+      robos.splice(robos.indexOf(r), 1, { ...r, estado: 'recuperado' });
+      textos.push(linea(TEXTOS_ROBO.recupera, { monto: (queda / 100 >= 1 ? `${Math.floor(queda / 100)} de plata${queda % 100 ? ` y ${queda % 100} de bronce` : ''}` : `${queda} de bronce`) }, rng));
+    }
+  }
+  if (JSON.stringify(robos) !== JSON.stringify(estado.ext?.robos ?? [])) ext.robos = robos;
   return { estado: e, texto: textos.filter(Boolean).join(' '), ext };
 }
 
