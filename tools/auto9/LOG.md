@@ -5,3 +5,4 @@
 - Autorrevisión (Y2–Y3): compuertas verdes; combates terminan ≤ rondas_max; sin placeholders.
 - Y4: encuentros por escena/franja/marcas/busca problemas, rivales por hechos y combate contra NPC desde texto
 - Y5: desenlaces (robado, inconsciente, herido, negociado, huida), NPC muertos permanentes, muerte con crónica final y partida cerrada
+- Autorrevisión (Y4–Y5): compuertas, bots-juego y bots-economía sin errores.

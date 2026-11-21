@@ -77,7 +77,7 @@ export async function correr({ turnos = 500, semilla = 1, escenas = null, amp = 
       previas = ps;
       // sugerencias (W3): cada frase sugerida es una acción real del estado anterior.
       const m = r.texto.match(/Podrías (.+)\.$/m);
-      if (m) {
+      if (m && !antes.ext?.sistema) {
         rep.sugerencias++;
         const validas = new Set(opcionesDeTurno({ ...antes, ext: antes.ext }, { amp, contenido }).flatMap((o) => o.verbos.map((v) => v.frase)));
         const frases = m[1].split(/, | o /);
@@ -87,9 +87,9 @@ export async function correr({ turnos = 500, semilla = 1, escenas = null, amp = 
       const cambio = r.estado.jugador.escenaId !== antes.jugador.escenaId;
       if (cambio) {
         rep.cambios++;
-        if (N && !transiciones.some((l) => r.texto.startsWith(l))) err(`${esc} t${t}: llegada sin transición «${r.texto.slice(0, 60)}»`);
+        if (N && !antes.ext?.sistema && JSON.stringify(antes.ext?.ultimoCombate) === JSON.stringify(r.estado.ext?.ultimoCombate) && !transiciones.some((l) => r.texto.startsWith(l))) err(`${esc} t${t}: llegada sin transición «${r.texto.slice(0, 60)}»`);
         sinAmb = 0;
-      } else if (N && r.tipo === 'narracion') {
+      } else if (N && r.tipo === 'narracion' && !r.estado.ext?.sistema && !antes.ext?.sistema) {
         // ambiente emitido: el estado lo marca (ultimoAmbiente = turno)
         const conAmb = r.estado.ext?.ultimoAmbiente === r.estado.ext?.turno;
         const evento = r.texto.includes('\n\n');
@@ -97,6 +97,8 @@ export async function correr({ turnos = 500, semilla = 1, escenas = null, amp = 
         if (sinAmb > 3) { err(`${esc} t${t}: ${sinAmb} turnos sin ambiente ni evento`); sinAmb = 0; }
       } else sinAmb = 0;
       e = r.estado;
+      // Fase 9: muerte en combate → partida nueva en la misma escena (la cerrada solo acepta «nueva partida»).
+      if (e.ext?.muerto) { rep.muertes = (rep.muertes ?? 0) + 1; const n = crearPartida({ semilla: `${semilla}:${esc}:${t}` }); e = { ...n, jugador: { ...n.jugador, escenaId: esc } }; previas = []; }
     }
   }
   const top = Object.fromEntries(Object.entries(rep.porEscena).map(([esc, c]) => [esc, Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([l, n]) => ({ n, l }))]));

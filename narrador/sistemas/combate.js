@@ -100,8 +100,9 @@ function golpeAlJugador(sub, ev, rng) {
   let dmg = dañoDe(sub.rival.arma);
   if (intencion === 'golpe_rapido') dmg = Math.max(1, dmg - 1);
   if (intencion === 'golpe_fuerte' || intencion === 'embestir') dmg += (sub.rival.rasgos.fuerza ?? 0) >= 3 ? 1 : 0;
-  const sube = dmg >= 3 ? 2 : 1;
   const antes = sub.estadoJugador;
+  if (dmg <= 0) { sub.estadoJugador = Math.max(antes, 1); ev.push({ clave: 'resolucion.jugador_recibe' }, { clave: `estados.jugador.${EJ[sub.estadoJugador]}` }); return; } // picotazos: duelen, no matan
+  const sube = dmg >= 3 ? 2 : 1;
   sub.estadoJugador = Math.min(4, antes + sube);
   ev.push({ clave: 'resolucion.jugador_recibe' });
   if (sub.estadoJugador >= 4) {
