@@ -176,6 +176,11 @@
    "tanda": "t41"
   },
   {
+   "f": "t42-combate.json",
+   "estado": "a_aprobar",
+   "tanda": "t42"
+  },
+  {
    "f": "valores.json",
    "estado": "a_aprobar_canon",
    "tanda": "valores"

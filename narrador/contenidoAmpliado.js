@@ -159,6 +159,8 @@ export function fusionarAmpliado(archivos, v3, opciones = {}) {
       a.economia ??= { regateo: {}, trabajos: {}, favores: {}, pagos: {} };
       for (const k of ['regateo', 'trabajos', 'favores', 'pagos']) Object.assign(a.economia[k], structuredClone(d[k] ?? {}));
     }
+    // t42 (fase 9): combate. Se guarda tal cual (rivales, opciones, resolución, estados, desenlaces, crónica, curación, robo, disparo).
+    if (esObj(d.rivales) && esObj(d.opciones)) a.combate = structuredClone({ rivales: d.rivales, opciones: d.opciones, resolucion: d.resolucion ?? {}, estados: d.estados ?? {}, desenlaces: d.desenlaces ?? {}, cronica: d.cronica ?? {}, curacion: d.curacion ?? {}, robo: d.robo ?? {}, disparo: d.disparo ?? {} });
   }
   return a.tandas.length ? a : null;  // valores.json solo no basta para activar el ampliado
 }

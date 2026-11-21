@@ -32,8 +32,10 @@ const DOM = {
   festividad: null, objetivoPaso: null, apodo: null, esc: null, npc: null,
 };
 const PH = new Set(['npc', 'objeto', 'lugar', 'conocimiento', 'nombres', 'eco', 'apodo', 'foco']);
+// Fase 9: placeholders propios de t42 (combate).
+const PH_T42 = new Set(['rival', 'arma', 'arma_rival', 'objeto', 'foco', 'salida', 'obstaculo', 'lugar', 'lugar_inicial', 'dias', 'hecho', 'causa', 'npc']);
 const ESTADOS = new Set(['borrador', 'a_aprobar', 'a_aprobar_canon', 'aprobado']);
-const SIN_TEXTO = new Set(['tanda', 'estado', 'nota', 'id', 'npc', 'escena', 'hecho', 'meta', 'ciudad', 'estacion', 'dias', 'duracionH', 'avanzaCadaH', 'prob', 'afinidad', 'umbralRelacion', 'requiereEvento', 'requiereMarca', 'palabrasClave', 'base', 'clase', 'fin', 'emite']);
+const SIN_TEXTO = new Set(['tanda', 'estado', 'nota', 'id', 'npc', 'escena', 'hecho', 'meta', 'ciudad', 'estacion', 'dias', 'duracionH', 'avanzaCadaH', 'prob', 'afinidad', 'umbralRelacion', 'requiereEvento', 'requiereMarca', 'palabrasClave', 'base', 'clase', 'fin', 'emite', 'arma', 'numero', 'escenas', 'franjas', 'disparadores', 'rasgos']);
 
 function cargar() {
   const v3 = leer(V3);
@@ -100,7 +102,7 @@ function contenido(ctx) {
       if (t.length > 260) W('texto', `${f}: línea larga (${t.length}): "${t.slice(0, 40)}"`);
       if ((t.match(/«/g) || []).length !== (t.match(/»/g) || []).length) E('texto', `${f}: «» desbalanceadas: "${t.slice(0, 50)}"`);
       if ((t.match(/\{/g) || []).length !== (t.match(/\}/g) || []).length) E('texto', `${f}: {} desbalanceadas: "${t.slice(0, 50)}"`);
-      for (const m of t.matchAll(/\{(\w+)\}/g)) if (!PH.has(m[1])) E('placeholder', `${f}: {${m[1]}} no previsto`);
+      for (const m of t.matchAll(/\{(\w+)\}/g)) if (!(f.startsWith('t42') ? PH_T42 : PH).has(m[1])) E('placeholder', `${f}: {${m[1]}} no previsto`);
       for (const m of t.matchAll(/#([\w.]+)#/g)) if (!resuelve(m[1], sim)) E('simbolo', `${f}: #${m[1]}# sin definir`);
       if (!f.includes('gramatica')) { const k = t.trim(); if (vistos.has(k) && vistos.get(k) !== f) W('dup', `texto repetido entre ${vistos.get(k)} y ${f}: "${k.slice(0, 40)}"`); vistos.set(k, f); }
     }

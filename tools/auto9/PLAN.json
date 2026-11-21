@@ -1,0 +1,86 @@
+{
+ "version": 9,
+ "pasos": [
+  {
+   "id": "Y1",
+   "nombre": "Carga y verificación t42",
+   "depende": [],
+   "estado": "hecho"
+  },
+  {
+   "id": "Y2",
+   "nombre": "Motor de combate",
+   "depende": [
+    "Y1"
+   ],
+   "estado": "pendiente"
+  },
+  {
+   "id": "Y3",
+   "nombre": "Generador de opciones",
+   "depende": [
+    "Y2"
+   ],
+   "estado": "pendiente"
+  },
+  {
+   "id": "Y4",
+   "nombre": "Disparadores y rivales",
+   "depende": [
+    "Y3"
+   ],
+   "estado": "pendiente"
+  },
+  {
+   "id": "Y5",
+   "nombre": "Desenlaces, muerte y crónica",
+   "depende": [
+    "Y2"
+   ],
+   "estado": "pendiente"
+  },
+  {
+   "id": "Y6",
+   "nombre": "Heridas y curación",
+   "depende": [
+    "Y5"
+   ],
+   "estado": "pendiente"
+  },
+  {
+   "id": "Y7",
+   "nombre": "Recuperar lo robado",
+   "depende": [
+    "Y5"
+   ],
+   "estado": "pendiente"
+  },
+  {
+   "id": "Y8",
+   "nombre": "Práctica y ganchos de ley",
+   "depende": [
+    "Y4"
+   ],
+   "estado": "pendiente"
+  },
+  {
+   "id": "Y9",
+   "nombre": "Bots y corpus",
+   "depende": [
+    "Y4",
+    "Y6",
+    "Y7",
+    "Y8"
+   ],
+   "estado": "pendiente"
+  },
+  {
+   "id": "Y10",
+   "nombre": "Cierre",
+   "depende": [
+    "Y9"
+   ],
+   "estado": "pendiente"
+  }
+ ]
+}

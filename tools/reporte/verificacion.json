@@ -1,7 +1,7 @@
 {
  "modo": "todo",
  "paso": null,
- "lineas": 5810,
+ "lineas": 6110,
  "errores": [],
  "avisos": [
   "[dup] texto repetido entre t30-focos.json y t32-focos2.json: \"libros\"",
@@ -35,6 +35,7 @@
   "[dup] texto repetido entre t32-focos2.json y t40-variantes.json: \"Un sello de lacre con una burbuja arriba\"",
   "[dup] texto repetido entre t32-focos2.json y t40-variantes.json: \"Pasás el dedo por el relieve. Una línea \"",
   "[dup] texto repetido entre t32-focos2.json y t40-variantes.json: \"El silencio tiene capas. Debajo se oye u\"",
-  "[dup] texto repetido entre t32-focos2.json y t40-variantes.json: \"Es un silencio de lugar viejo, con memor\""
+  "[dup] texto repetido entre t32-focos2.json y t40-variantes.json: \"Es un silencio de lugar viejo, con memor\"",
+  "[dup] texto repetido entre t32-focos2.json y t42-combate.json: \"guardia\""
  ]
 }
