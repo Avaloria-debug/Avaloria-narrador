@@ -134,7 +134,7 @@ describe('contrato — narrar', () => {
     const e = crearPartida({ semilla: 1 });
     const antes = JSON.stringify(e);
     const r = await narrar(e, texto('hablar con serel'), { ahora: AHORA });
-    assert.deepEqual(Object.keys(r).sort(), ['errores', 'estado', 'registro', 'texto', 'tipo']);
+    assert.deepEqual(Object.keys(r).sort(), ['errores', 'estado', 'nivel', 'registro', 'texto', 'tipo']);
     assert.equal(r.tipo, 'narracion');
     limpio(r.texto);
     assert.match(r.texto, /Serel Norlen/);

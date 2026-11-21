@@ -10,3 +10,4 @@
 - X8: t41 cargado, bots de economía 12×300 sin errores, +40 frases de economía al corpus
 - X9: autorrevisión final; compuertas, bots y barrido en verde; INFORME-AUTO8.md.
 - X9: cierre: autorrevisión, compuertas e INFORME-AUTO8
+- Panel debug (?debug=1): nivel que respondió y motivo; narrar devuelve `nivel` (solo diagnóstico).

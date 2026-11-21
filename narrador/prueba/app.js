@@ -106,9 +106,13 @@ function pintarRelaciones() {
   $('relaciones').replaceChildren(...campos);
 }
 
+// Modo debug (?debug=1): muestra el nivel que respondió. Nunca en el juego.
+const DEBUG = new URLSearchParams(globalThis.location?.search ?? '').get('debug') === '1';
+
 function pintarPanel(panel) {
   $('texto').textContent = panel.texto;
   $('tipo').textContent = panel.tipo || SIN_DATO;
+  if (DEBUG) { $('nivel').textContent = panel.nivel || SIN_DATO; for (const x of document.querySelectorAll('.debug')) x.hidden = false; }
   $('errores').textContent = panel.errores.length > 0 ? panel.errores.join('\n') : SIN_DATO;
   $('tokens').textContent = panel.tokens ? JSON.stringify(panel.tokens, null, 2) : SIN_DATO;
   $('registro').textContent = panel.registroJson || SIN_DATO;

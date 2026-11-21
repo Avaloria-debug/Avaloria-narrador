@@ -70,3 +70,12 @@ test('429 sin retry-after → pausa de 10 min', async () => {
   await dos({ groqKey: 'k', http: h, iaLocal: l, esperar, ahora: () => T0 + 9 * 60_000 }, r.estado, 'opino que el puente es viejo');
   assert.equal(h.n, n);
 });
+
+test('nivel informado para el panel debug', async () => {
+  assert.equal((await narrar(crearPartida({ semilla: 7 }), { tipo: 'texto', texto: 'miro alrededor' })).nivel.nivel, 'codigo');
+  assert.equal((await dos({ groqKey: 'k', http: httpOk(), esperar })).nivel.nivel, 'groq');
+  const l = await dos({ groqKey: 'k', http: httpCae(), iaLocal: local({ ok: true, texto: LOCAL }), esperar });
+  assert.equal(l.nivel.nivel, 'local'); assert.match(l.nivel.motivo, /error_red/);
+  const p = await dos({});
+  assert.equal(p.nivel.nivel, 'plantilla'); assert.match(p.nivel.motivo, /sin_clave/);
+});

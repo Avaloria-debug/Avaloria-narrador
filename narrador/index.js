@@ -1,7 +1,7 @@
 // Contrato público del narrador (docs/cierre-diseno-v1.md, sección 6):
 //   crearPartida(opciones?)                 -> estado
 //   cargarPartida(json)                     -> estado
-//   narrar(estado, entrada, { groqKey? })   -> Promise<{ texto, estado, tipo, registro, errores }>
+//   narrar(estado, entrada, { groqKey? })   -> Promise<{ texto, estado, tipo, registro, errores, nivel }>  (nivel: solo debug)
 // - La interfaz no toca el estado: lo recibe y lo devuelve.
 // - `narrar` nunca lanza: los errores van en `errores`, como códigos para el log.
 // - La clave de Groq solo entra por `groqKey`: no queda en el estado, en el registro ni en `errores`.
@@ -505,7 +505,10 @@ export async function narrar(estado, entrada, opciones = {}) {
     let iaAgotadaDia = partida.iaAgotadaDia;
     let iaGroqPausaHasta = partida.iaGroqPausaHasta ?? null;
 
+    // Nivel que respondió (solo para el panel en modo debug; nunca llega al jugador).
+    let nivelIa = { nivel: 'codigo', motivo: null };
     if (turno.tipo === TIPOS_TURNO.IA) {
+      nivelIa = { nivel: 'plantilla', motivo: null };
       // El código no entendió ni tras reformular: IA, si hay clave y cupo.
       const hayClave = typeof groqKey === 'string' && groqKey.trim() !== '';
       const sinCupoHoy = iaAgotadaDia !== null && iaAgotadaDia === diaReal(ahora);
@@ -558,7 +561,8 @@ export async function narrar(estado, entrada, opciones = {}) {
           let recortadas = false;
           try { recortadas = armarContexto(datos).aperturasRecortadas; } catch { /* el contexto no entra: pedirRespuestaIA no llama */ }
           if (recortadas) diagnosticoIa = { ...diagnosticoIa, aperturasRecortadas: diagnosticoIa.aperturasRecortadas + 1 };
-          if (!aceptar(respuesta, recientesIa)) {
+          if (aceptar(respuesta, recientesIa)) nivelIa = { nivel: 'groq', motivo: null };
+          else {
             if (respuesta.error === SIN_IA && respuesta.motivo === MOTIVOS_IA.RPD_AGOTADO) iaAgotadaDia = diaReal(ahora);
             if (respuesta.motivo === MOTIVOS_IA.CUPO) iaGroqPausaHasta = ahoraMs + (Number.isFinite(respuesta.esperaMs) && respuesta.esperaMs > 0 ? respuesta.esperaMs : PAUSA_GROQ_MS);
             usarLocal = true;
@@ -571,8 +575,9 @@ export async function narrar(estado, entrada, opciones = {}) {
         const datos = datosDeContexto(partida, contenido, { frase: entrada.texto, ultimasAcciones: partida.ultimosTurnos, evitarAperturas: recientesIa });
         let respuesta;
         try { respuesta = await iaLocal.pedir({ contexto: datos }); } catch (e) { respuesta = { ok: false, error: null, motivo: 'local_error', detalle: e instanceof Error ? e.message : '' }; }
-        aceptar(respuesta ?? { ok: false, motivo: 'local_error' }, recientesIa);
+        if (aceptar(respuesta ?? { ok: false, motivo: 'local_error' }, recientesIa)) nivelIa = { nivel: 'local', motivo: null };
       }
+      if (nivelIa.nivel !== 'groq') nivelIa = { ...nivelIa, motivo: errores.filter((x) => x.startsWith(ERRORES.IA)).join(' | ') || null };
       if (texto === null) {
         // Modo código: la plantilla de "no entendí".
         const plantilla = conLineas(() => narrarReformulacion(contenido, MOTIVOS.NO_ENTENDIDO, {}, { rng, aperturas: ventana }));
@@ -723,7 +728,7 @@ export async function narrar(estado, entrada, opciones = {}) {
         anotar(ERRORES.REGISTRO, e instanceof Error ? e.message : '');
       }
     }
-    return { texto, estado: nuevo, tipo, registro, errores };
+    return { texto, estado: nuevo, tipo, registro, errores, nivel: nivelIa };
   } catch (e) {
     return error(ERRORES.ERROR_INTERNO, e instanceof Error ? e.message : '');
   }

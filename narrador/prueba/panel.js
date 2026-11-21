@@ -79,6 +79,8 @@ export function armarPanel(salida, { llamadas = [], pendientes = 0 } = {}) {
     texto: typeof s.texto === 'string' ? s.texto : '',
     tipo: typeof s.tipo === 'string' ? s.tipo : '',
     errores: lista(s.errores).map(String),
+    // Nivel que respondió (codigo|groq|local|plantilla) y motivo de la caída: la página lo muestra solo con ?debug=1.
+    nivel: s.nivel && typeof s.nivel.nivel === 'string' ? `${s.nivel.nivel}${s.nivel.motivo ? ` — ${s.nivel.motivo}` : ''}` : '',
     tokens: tokensDeLlamadas(llamadas),
     registroJson: s.registro ? JSON.stringify(s.registro, null, 2) : '',
     pendientes: Number.isInteger(pendientes) ? pendientes : 0,

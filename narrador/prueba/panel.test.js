@@ -58,7 +58,7 @@ test('armarPanel: turno de texto con registro', async () => {
 
 test('armarPanel: sin registro y con salida vacía', () => {
   assert.equal(armarPanel({ texto: 'a', tipo: 'narracion', registro: null, errores: ['ia: sin_ia'] }).registroJson, '');
-  assert.deepEqual(armarPanel(null), { texto: '', tipo: '', errores: [], tokens: null, registroJson: '', pendientes: 0 });
+  assert.deepEqual(armarPanel(null), { texto: '', tipo: '', errores: [], nivel: '', tokens: null, registroJson: '', pendientes: 0 });
 });
 
 test('fijarRelacion: fija, redondea y recorta, sin tocar el estado recibido', () => {
@@ -117,4 +117,9 @@ describe('el panel de relación solo está en la página de prueba', () => {
     const m = await import('../index.js');
     assert.equal('fijarRelacion' in m, false);
   });
+});
+
+test('nivel que respondió: texto para el panel debug', () => {
+  assert.equal(armarPanel({ nivel: { nivel: 'local', motivo: 'ia: cupo' } }).nivel, 'local — ia: cupo');
+  assert.equal(armarPanel({ nivel: { nivel: 'codigo', motivo: null } }).nivel, 'codigo');
 });
